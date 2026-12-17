@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portfolio of Pachigolla Rupa Sri Malleswari, B.Tech CSE student building AI, web and security-focused projects.">
+    <title>Rupa Sri Pachigolla | Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #faf7f2;
+            --surface: #ffffff;
+            --text: #1f1b2e;
+            --muted: #6b6679;
+            --accent: #6d3ff2;
+            --accent-soft: #ece6ff;
+            --border: #e6e0d6;
+            --radius: 16px;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #14111f;
+                --surface: #1d1930;
+                --text: #f1eefb;
+                --muted: #a39dbb;
+                --accent: #a78bfa;
+                --accent-soft: #2b2447;
+                --border: #2d2745;
+            }
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.65;
+        }
+
+        h1, h2, h3 { font-family: 'Fraunces', Georgia, serif; line-height: 1.2; }
+        a { color: var(--accent); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+
+        .wrap { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
+
+        /* NAV */
+        nav {
+            position: sticky; top: 0; z-index: 10;
+            background: color-mix(in srgb, var(--bg) 88%, transparent);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+        }
+        nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 64px; }
+        .logo { font-family: 'Fraunces', serif; font-weight: 700; font-size: 1.25rem; color: var(--text); }
+        .logo span { color: var(--accent); }
+        nav ul { display: flex; gap: 22px; list-style: none; flex-wrap: wrap; }
+        nav ul a { color: var(--muted); font-size: .92rem; font-weight: 500; }
+        nav ul a:hover { color: var(--accent); text-decoration: none; }
+
+        /* HERO */
+        .hero { padding: 90px 0 70px; }
+        .hero .tag {
+            display: inline-block; background: var(--accent-soft); color: var(--accent);
+            padding: 6px 14px; border-radius: 999px; font-size: .85rem; font-weight: 600; margin-bottom: 22px;
+        }
+        .hero h1 { font-size: clamp(2.4rem, 6vw, 4rem); margin-bottom: 18px; }
+        .hero h1 em { font-style: normal; color: var(--accent); }
+        .hero p { max-width: 620px; color: var(--muted); font-size: 1.1rem; margin-bottom: 30px; }
+
+        .btn {
+            display: inline-block; padding: 12px 24px; border-radius: 999px;
+            font-weight: 600; font-size: .95rem; margin-right: 10px; margin-bottom: 10px;
+        }
+        .btn.primary { background: var(--accent); color: #fff; }
+        .btn.ghost { border: 1.5px solid var(--border); color: var(--text); }
+        .btn:hover { text-decoration: none; transform: translateY(-2px); transition: transform .15s; }
+
+        .stats { display: flex; gap: 34px; margin-top: 40px; flex-wrap: wrap; }
+        .stat strong { display: block; font-family: 'Fraunces', serif; font-size: 1.9rem; color: var(--accent); }
+        .stat span { font-size: .85rem; color: var(--muted); }
+
+        /* SECTIONS */
+        section { padding: 64px 0; }
+        .section-title { font-size: 2rem; margin-bottom: 8px; }
+        .section-sub { color: var(--muted); margin-bottom: 36px; }
+
+        .card {
+            background: var(--surface); border: 1px solid var(--border);
+            border-radius: var(--radius); padding: 26px;
+        }
+
+        /* ABOUT */
+        .about-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 28px; }
+        .about-grid p + p { margin-top: 14px; }
+        .facts { list-style: none; }
+        .facts li { padding: 10px 0; border-bottom: 1px dashed var(--border); font-size: .94rem; }
+        .facts li:last-child { border-bottom: none; }
+        .facts b { display: block; font-size: .78rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+
+        /* SKILLS */
+        .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+        .skills-grid h3 { font-size: 1.1rem; margin-bottom: 14px; }
+        .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+        .chip {
+            background: var(--accent-soft); color: var(--accent);
+            padding: 5px 12px; border-radius: 999px; font-size: .82rem; font-weight: 500;
+        }
+
+        /* PROJECTS */
+        .projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; }
+        .project { display: flex; flex-direction: column; transition: transform .2s, box-shadow .2s; }
+        .project:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(109, 63, 242, .12); }
+        .project .status {
+            font-size: .75rem; font-weight: 600; text-transform: uppercase; letter-spacing: .06em;
+            color: var(--accent); margin-bottom: 8px;
+        }
+        .project h3 { font-size: 1.25rem; margin-bottom: 10px; }
+        .project p { color: var(--muted); font-size: .94rem; margin-bottom: 14px; flex: 1; }
+        .project ul { margin: 0 0 16px 18px; color: var(--muted); font-size: .9rem; }
+        .project .links a { font-weight: 600; font-size: .9rem; margin-right: 16px; }
+
+        /* TIMELINE */
+        .timeline { border-left: 2px solid var(--border); padding-left: 28px; }
+        .t-item { position: relative; margin-bottom: 32px; }
+        .t-item::before {
+            content: ""; position: absolute; left: -37px; top: 6px;
+            width: 14px; height: 14px; border-radius: 50%;
+            background: var(--accent); border: 3px solid var(--bg);
+        }
+        .t-item h3 { font-size: 1.15rem; }
+        .t-item .meta { color: var(--muted); font-size: .88rem; margin-bottom: 6px; }
+        .t-item p { font-size: .95rem; }
+
+        /* CERTS */
+        .certs { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+        .cert {
+            background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+            padding: 14px 16px; font-size: .92rem; font-weight: 500;
+        }
+        .cert small { display: block; color: var(--muted); font-weight: 400; font-size: .8rem; margin-top: 2px; }
+
+        /* CONTACT */
+        .contact { text-align: center; }
+        .contact p { color: var(--muted); max-width: 520px; margin: 0 auto 26px; }
+
+        footer { text-align: center; padding: 30px 0; color: var(--muted); font-size: .85rem; border-top: 1px solid var(--border); }
+
+        @media (max-width: 760px) {
+            .about-grid { grid-template-columns: 1fr; }
+            nav ul { gap: 14px; }
+            nav ul a { font-size: .82rem; }
+            .hero { padding-top: 60px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="wrap">
+            <a href="#top" class="logo">Rupa<span>.</span></a>
+            <ul>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#certifications">Certifications</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="hero" id="top">
+        <div class="wrap">
+            <span class="tag">Open to internships &amp; trainee roles</span>
+            <h1>Hi, I'm <em>Rupa Sri Pachigolla</em>.<br>I build useful, accessible software.</h1>
+            <p>B.Tech CSE student working across Python, web development and AI, from gesture-controlled computer interaction to UPI fraud protection.</p>
+            <a class="btn primary" href="#projects">View my work</a>
+            <a class="btn ghost" href="https://github.com/Rupasripachigolla" target="_blank" rel="noopener">GitHub</a>
+
+            <div class="stats">
+                <div class="stat"><strong>9.13</strong><span>CGPA</span></div>
+                <div class="stat"><strong>3</strong><span>Projects</span></div>
+                <div class="stat"><strong>6</strong><span>Certifications</span></div>
+            </div>
+        </div>
+    </header>
+
+    <section id="about">
+        <div class="wrap">
+            <h2 class="section-title">About me</h2>
+            <p class="section-sub">A bit about who I am and what I care about.</p>
+            <div class="about-grid">
+                <div class="card">
+                    <p>I'm a Computer Science and Engineering student at Seshadri Rao Gudlavalleru Engineering College, interested in AI, web development and technology that makes everyday tasks safer and easier.</p>
+                    <p>I like turning ideas into working projects: an AI virtual mouse you control with hand gestures, eye tracking and voice, a UPI security platform that protects accounts after a phone is stolen, and a farmer-support website built from field survey findings.</p>
+                    <p>I'm looking for opportunities where I can keep learning and contribute to a team.</p>
+                </div>
+                <div class="card">
+                    <ul class="facts">
+                        <li><b>Education</b>B.Tech, Computer Science &amp; Engineering</li>
+                        <li><b>College</b>SRGEC, Gudlavalleru</li>
+                        <li><b>Expected graduation</b>2027</li>
+                        <li><b>Location</b>Andhra Pradesh, India</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills">
+        <div class="wrap">
+            <h2 class="section-title">Skills</h2>
+            <p class="section-sub">Tools and technologies I work with.</p>
+            <div class="skills-grid">
+                <div class="card">
+                    <h3>Programming</h3>
+                    <div class="chips">
+                        <span class="chip">Python</span><span class="chip">C</span><span class="chip">Java</span>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3>AI &amp; Computer Vision</h3>
+                    <div class="chips">
+                        <span class="chip">Deep Learning</span><span class="chip">Generative AI</span><span class="chip">OpenCV</span>
+                        <span class="chip">MediaPipe</span><span class="chip">PyAutoGUI</span>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3>Web, App &amp; Databases</h3>
+                    <div class="chips">
+                        <span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">Flutter</span>
+                        <span class="chip">MySQL</span><span class="chip">MongoDB</span>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3>Tools &amp; Platforms</h3>
+                    <div class="chips">
+                        <span class="chip">Git</span><span class="chip">MS Office</span><span class="chip">ServiceNow</span>
+                        <span class="chip">Salesforce Agentforce</span><span class="chip">Typing Speed</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <div class="wrap">
+            <h2 class="section-title">Projects</h2>
+            <p class="section-sub">Selected work.</p>
+            <div class="projects">
+
+                <article class="card project">
+                    <span class="status">AI &middot; Computer vision</span>
+                    <h3>AI Virtual Mouse: Contactless Human-Computer Interaction</h3>
+                    <p>Control a computer without touching it, using hand gestures, eye tracking and voice commands captured through a webcam.</p>
+                    <ul>
+                        <li>Hand landmarks processed with MediaPipe and OpenCV, plus a gesture recognition model</li>
+                        <li>Cursor movement, clicks, scrolling and drag-and-drop; eye tracking for smart scrolling; voice for system actions</li>
+                        <li>Built with Python, PyAutoGUI and deep learning for healthcare, smart classrooms, public kiosks and assistive technology</li>
+                    </ul>
+                    <div class="links">
+                        <!-- TODO: replace with this project's repository link -->
+                        <a href="https://github.com/Rupasripachigolla" target="_blank" rel="noopener">Code &rarr;</a>
+                    </div>
+                </article>
+
+                <article class="card project">
+                    <span class="status">Web &middot; Security</span>
+                    <h3>Rapid Shield: UPI Security Platform</h3>
+                    <p>A web-based platform that prevents unauthorized MPIN resets and fraudulent transactions when a phone is stolen.</p>
+                    <ul>
+                        <li>User-controlled cloud lock blocks OTP-based MPIN reset requests and new device activations across UPI apps</li>
+                        <li>Centralized dashboard for instant control and a faster response than traditional bank support</li>
+                    </ul>
+                    <div class="links">
+                        <!-- TODO: replace with this project's repository link -->
+                        <a href="https://github.com/Rupasripachigolla" target="_blank" rel="noopener">Code &rarr;</a>
+                    </div>
+                </article>
+
+                <article class="card project">
+                    <span class="status">Community Service Project</span>
+                    <h3>Nurturing Nature: Enhancing Crop Productivity Using Organic Solutions</h3>
+                    <p>A farmer-support website offering crop guidance, organic farming methods and basic market information.</p>
+                    <ul>
+                        <li>Designed from field survey findings</li>
+                        <li>Promotes digital awareness and sustainable agricultural practices</li>
+                    </ul>
+                    <div class="links">
+                        <!-- TODO: replace with this project's repository link -->
+                        <a href="https://github.com/Rupasripachigolla" target="_blank" rel="noopener">Code &rarr;</a>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="experience">
+        <div class="wrap">
+            <h2 class="section-title">Experience &amp; Education</h2>
+            <p class="section-sub">Where I've learned and worked.</p>
+            <div class="timeline">
+                <div class="t-item">
+                    <h3>Generative AI Intern</h3>
+                    <div class="meta">SmartInternz, organized by SmartBridge Educational Services Pvt. Ltd. &middot; 8 weeks</div>
+                    <p>Completed a 2-month internship in Generative AI.</p>
+                </div>
+                <div class="t-item">
+                    <h3>B.Tech, Computer Science &amp; Engineering</h3>
+                    <div class="meta">Seshadri Rao Gudlavalleru Engineering College &middot; 2023 &ndash; 2027 &middot; CGPA 9.13</div>
+                    <p>Pursuing a degree in computer science with project work in AI, web development and security.</p>
+                </div>
+                <div class="t-item">
+                    <h3>Intermediate (MPC)</h3>
+                    <div class="meta">KBN Junior College, Vijayawada &middot; 2021 &ndash; 2023 &middot; 91.0%</div>
+                </div>
+                <div class="t-item">
+                    <h3>High School</h3>
+                    <div class="meta">S.T.R EM High School, Vijayawada &middot; 2020 &ndash; 2021 &middot; 99.0%</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="certifications">
+        <div class="wrap">
+            <h2 class="section-title">Certifications</h2>
+            <p class="section-sub">Credentials I've earned along the way.</p>
+            <div class="certs">
+                <div class="cert">ServiceNow Certified System Administrator (CSA)<small>ServiceNow</small></div>
+                <div class="cert">Salesforce Agentforce Specialist<small>Salesforce</small></div>
+                <div class="cert">SQL Certification<small>Simplilearn</small></div>
+                <div class="cert">MySQL Command Line<small>Certification</small></div>
+                <div class="cert">C Programming<small>BDPS</small></div>
+                <div class="cert">2-Day AI Workshop<small>Workshop certificate</small></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <div class="wrap">
+            <h2 class="section-title">Let's connect</h2>
+            <p>I'm open to internships and entry-level opportunities where I can learn, contribute and grow. If you'd like to collaborate or just say hello, reach out.</p>
+            <a class="btn primary" href="mailto:rupasripachigolla@gmail.com">Email me</a>
+            <a class="btn ghost" href="https://www.linkedin.com/in/rupa-sri-pachigolla-0a6b372a3" target="_blank" rel="noopener">LinkedIn</a>
+            <a class="btn ghost" href="https://github.com/Rupasripachigolla" target="_blank" rel="noopener">GitHub</a>
+        </div>
+    </section>
+
+    <footer>
+        &copy; 2026 Pachigolla Rupa Sri Malleswari
+    </footer>
+
+</body>
+</html>
