@@ -1,0 +1,157 @@
+
+<div class="container my-4">
+
+  <div class="text-center mb-4">
+    <h2 class="text-primary fw-bold">Submitted Applications</h2>
+    <p class="text-muted">
+      View and manage all submitted job applications.
+    </p>
+  </div>
+
+  <!-- Search and Filter -->
+
+  <div class="card shadow-sm mb-4">
+    <div class="card-body">
+
+      <div class="row">
+
+        <div class="col-md-6 mb-3">
+          <label class="form-label">Search Applicant Name</label>
+
+          <input
+            type="text"
+            class="form-control"
+            placeholder="Enter applicant name..."
+            [formControl]="searchControl">
+        </div>
+
+        <div class="col-md-6 mb-3">
+          <label class="form-label">Filter by Job Role</label>
+
+          <select class="form-select" [formControl]="roleControl">
+
+            <option value="">All Job Roles</option>
+            <option value="Frontend Developer">Frontend Developer</option>
+            <option value="Backend Developer">Backend Developer</option>
+            <option value="Full Stack Developer">Full Stack Developer</option>
+            <option value="Software Tester">Software Tester</option>
+            <option value="Data Analyst">Data Analyst</option>
+            <option value="UI/UX Designer">UI/UX Designer</option>
+
+          </select>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Application Count -->
+
+  <div class="mb-3">
+    <span class="badge bg-primary fs-6">
+      Total Applications: {{ filteredApplications.length }}
+    </span>
+  </div>
+
+  <!-- Application Cards -->
+
+  @if (filteredApplications.length > 0) {
+
+    <div class="row">
+
+      @for (application of filteredApplications; track application.id) {
+
+        <div class="col-md-6 mb-4">
+
+          <div class="card application-card shadow-sm h-100">
+
+            <div class="card-header bg-primary text-white">
+              <h5 class="mb-0">
+                {{ application.personalInformation.fullName }}
+              </h5>
+              <small>Application ID: {{ application.id }}</small>
+            </div>
+
+            <div class="card-body">
+
+              <p>
+                <strong>Email:</strong>
+                {{ application.personalInformation.email }}
+              </p>
+
+              <p>
+                <strong>Qualification:</strong>
+                {{ application.educationalInformation.qualification }}
+              </p>
+
+              <p>
+                <strong>Job Role:</strong>
+                {{ application.professionalInformation.jobRole }}
+              </p>
+
+              <p>
+                <strong>Experience:</strong>
+
+                @if (application.professionalInformation.experienceType === 'Fresher') {
+                  Fresher
+                } @else {
+                  {{ application.professionalInformation.yearsOfExperience }} Years
+                }
+
+              </p>
+
+              <p>
+                <strong>Technical Skills:</strong>
+
+                @for (skill of application.skills; track $index) {
+                  <span class="badge bg-info text-dark me-1">
+                    {{ skill.skillName }}
+                  </span>
+                }
+              </p>
+
+              <p>
+                <strong>Expected Salary:</strong>
+                ₹{{ application.professionalInformation.expectedSalary }}
+              </p>
+
+              <div class="mt-3">
+
+                <a
+                  class="btn btn-outline-primary btn-sm me-2"
+                  [routerLink]="['/applications', application.id]">
+                  View Details
+                </a>
+
+                <button
+                  type="button"
+                  class="btn btn-danger btn-sm"
+                  (click)="deleteApplication(application.id)">
+                  Delete
+                </button>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      }
+
+    </div>
+
+  } @else {
+
+    <div class="alert alert-warning text-center">
+      <h5>No Applications Found</h5>
+      <p class="mb-0">
+        No applications match your search or filter.
+      </p>
+    </div>
+
+  }
+
+</div>

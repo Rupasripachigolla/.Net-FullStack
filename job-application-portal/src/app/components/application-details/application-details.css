@@ -1,0 +1,36 @@
+
+.container {
+  max-width: 1000px;
+}
+
+.card {
+  border: none;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.card-header {
+  padding: 15px 20px;
+}
+
+.card-body {
+  padding: 25px;
+}
+
+.card-body p {
+  margin-bottom: 12px;
+}
+
+h5 {
+  font-weight: 600;
+}
+
+.btn {
+  border-radius: 7px;
+}
+
+@media (max-width: 576px) {
+  .card-body {
+    padding: 15px;
+  }
+}

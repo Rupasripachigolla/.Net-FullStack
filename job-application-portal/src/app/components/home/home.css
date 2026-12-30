@@ -1,0 +1,35 @@
+
+.home-container {
+  padding-top: 30px;
+  padding-bottom: 50px;
+}
+
+.hero-section {
+  background-color: #eaf2ff;
+  padding: 60px 25px;
+  border-radius: 15px;
+}
+
+.hero-section h1 {
+  color: #0d47a1;
+}
+
+.hero-section p {
+  color: #555;
+  max-width: 750px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.btn {
+  border-radius: 8px;
+}
+
+.list-group-item {
+  padding: 15px;
+}
+
+h3 {
+  color: #0d47a1;
+  margin-bottom: 20px;
+}

@@ -1,0 +1,575 @@
+
+<div class="container my-4">
+
+  <div class="text-center mb-4">
+    <h2 class="text-primary fw-bold">Job Application Form</h2>
+    <p class="text-muted">
+      Fill in your details to apply for your dream job.
+    </p>
+  </div>
+
+  @if (successMessage) {
+    <div class="alert alert-success">
+      {{ successMessage }}
+      <br>
+      Application ID: {{ submittedId }}
+    </div>
+  }
+
+  <form [formGroup]="applicationForm" (ngSubmit)="submitApplication()">
+
+    <!-- SECTION A: PERSONAL INFORMATION -->
+
+    <div class="card mb-4 shadow-sm">
+      <div class="card-header bg-primary text-white">
+        <h5 class="mb-0">A. Personal Information</h5>
+      </div>
+
+      <div class="card-body" formGroupName="personalInformation">
+
+        <div class="row">
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Full Name *</label>
+            <input type="text" class="form-control"
+              formControlName="fullName"
+              [class.is-invalid]="personalInformation.get('fullName')?.invalid && personalInformation.get('fullName')?.touched"
+              [class.is-valid]="personalInformation.get('fullName')?.valid && personalInformation.get('fullName')?.dirty">
+
+            @if (personalInformation.get('fullName')?.touched) {
+              @if (personalInformation.get('fullName')?.hasError('required')) {
+                <div class="invalid-feedback">Full name is required.</div>
+              } @else if (personalInformation.get('fullName')?.hasError('minlength')) {
+                <div class="invalid-feedback">Minimum 3 characters required.</div>
+              } @else if (personalInformation.get('fullName')?.hasError('invalidName')) {
+                <div class="invalid-feedback">
+                  Name must contain only alphabetic characters and spaces.
+                </div>
+              }
+            }
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Email *</label>
+            <input type="email" class="form-control"
+              formControlName="email"
+              [class.is-invalid]="personalInformation.get('email')?.invalid && personalInformation.get('email')?.touched">
+
+            @if (personalInformation.get('email')?.touched) {
+              @if (personalInformation.get('email')?.hasError('required')) {
+                <div class="invalid-feedback">Email is required.</div>
+              } @else if (personalInformation.get('email')?.hasError('email')) {
+                <div class="invalid-feedback">Enter a valid email.</div>
+              } @else if (personalInformation.get('email')?.hasError('invalidEmailDomain')) {
+                <div class="invalid-feedback">
+                  Please enter an email with an allowed domain.
+                </div>
+              }
+            }
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Phone Number *</label>
+            <input type="text" class="form-control"
+              maxlength="10"
+              formControlName="phoneNumber"
+              [class.is-invalid]="personalInformation.get('phoneNumber')?.invalid && personalInformation.get('phoneNumber')?.touched">
+
+            @if (personalInformation.get('phoneNumber')?.touched && personalInformation.get('phoneNumber')?.invalid) {
+              <div class="invalid-feedback">
+                Enter exactly 10 digits.
+              </div>
+            }
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Date of Birth *</label>
+            <input type="date" class="form-control"
+              [max]="currentYear + '-12-31'"
+              formControlName="dateOfBirth"
+              [class.is-invalid]="personalInformation.get('dateOfBirth')?.invalid && personalInformation.get('dateOfBirth')?.touched">
+
+            @if (personalInformation.get('dateOfBirth')?.touched) {
+              @if (personalInformation.get('dateOfBirth')?.hasError('required')) {
+                <div class="invalid-feedback">Date of birth is required.</div>
+              } @else if (personalInformation.get('dateOfBirth')?.hasError('minimumAge')) {
+                <div class="invalid-feedback">
+                  Applicant must be at least 18 years old.
+                </div>
+              } @else if (personalInformation.get('dateOfBirth')?.hasError('futureDate')) {
+                <div class="invalid-feedback">Future dates are not allowed.</div>
+              }
+            }
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label d-block">Gender *</label>
+
+            <div class="form-check form-check-inline">
+              <input type="radio" class="form-check-input"
+                value="Male" formControlName="gender" id="male">
+              <label for="male" class="form-check-label">Male</label>
+            </div>
+
+            <div class="form-check form-check-inline">
+              <input type="radio" class="form-check-input"
+                value="Female" formControlName="gender" id="female">
+              <label for="female" class="form-check-label">Female</label>
+            </div>
+
+            <div class="form-check form-check-inline">
+              <input type="radio" class="form-check-input"
+                value="Other" formControlName="gender" id="other">
+              <label for="other" class="form-check-label">Other</label>
+            </div>
+
+            @if (personalInformation.get('gender')?.touched && personalInformation.get('gender')?.invalid) {
+              <div class="text-danger small">Please select gender.</div>
+            }
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">City *</label>
+            <input type="text" class="form-control"
+              formControlName="city"
+              [class.is-invalid]="personalInformation.get('city')?.invalid && personalInformation.get('city')?.touched">
+
+            @if (personalInformation.get('city')?.touched && personalInformation.get('city')?.invalid) {
+              <div class="invalid-feedback">City is required.</div>
+            }
+          </div>
+
+          <div class="col-12 mb-3">
+            <label class="form-label">Address *</label>
+            <textarea class="form-control" rows="2"
+              formControlName="address"
+              [class.is-invalid]="personalInformation.get('address')?.invalid && personalInformation.get('address')?.touched">
+            </textarea>
+
+            @if (personalInformation.get('address')?.touched && personalInformation.get('address')?.invalid) {
+              <div class="invalid-feedback">
+                Address must contain at least 10 characters.
+              </div>
+            }
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">PIN Code *</label>
+            <input type="text" class="form-control"
+              maxlength="6"
+              formControlName="pinCode"
+              [class.is-invalid]="personalInformation.get('pinCode')?.invalid && personalInformation.get('pinCode')?.touched">
+
+            @if (personalInformation.get('pinCode')?.touched && personalInformation.get('pinCode')?.invalid) {
+              <div class="invalid-feedback">Enter exactly 6 digits.</div>
+            }
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION B: EDUCATIONAL INFORMATION -->
+
+    <div class="card mb-4 shadow-sm">
+      <div class="card-header bg-primary text-white">
+        <h5 class="mb-0">B. Educational Information</h5>
+      </div>
+
+      <div class="card-body" formGroupName="educationalInformation">
+
+        <div class="row">
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Qualification *</label>
+            <select class="form-select" formControlName="qualification">
+              <option value="">Select Qualification</option>
+              @for (qualification of qualifications; track qualification) {
+                <option [value]="qualification">{{ qualification }}</option>
+              }
+            </select>
+
+            @if (educationalInformation.get('qualification')?.touched && educationalInformation.get('qualification')?.invalid) {
+              <div class="text-danger small">Select qualification.</div>
+            }
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Specialization *</label>
+            <input type="text" class="form-control"
+              formControlName="specialization">
+            @if (educationalInformation.get('specialization')?.touched && educationalInformation.get('specialization')?.invalid) {
+              <div class="invalid-feedback d-block">Specialization is required.</div>
+            }
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">College Name *</label>
+            <input type="text" class="form-control"
+              formControlName="collegeName">
+            @if (educationalInformation.get('collegeName')?.touched && educationalInformation.get('collegeName')?.invalid) {
+              <div class="invalid-feedback d-block">College name is required.</div>
+            }
+          </div>
+
+          <div class="col-md-3 mb-3">
+            <label class="form-label">Graduation Year *</label>
+            <input type="number" class="form-control"
+              [max]="currentYear"
+              formControlName="graduationYear">
+
+            @if (educationalInformation.get('graduationYear')?.touched && educationalInformation.get('graduationYear')?.invalid) {
+              <div class="text-danger small">Enter a valid graduation year.</div>
+            }
+          </div>
+
+          <div class="col-md-3 mb-3">
+            <label class="form-label">Percentage *</label>
+            <input type="number" class="form-control"
+              formControlName="percentage">
+            @if (educationalInformation.get('percentage')?.touched && educationalInformation.get('percentage')?.invalid) {
+              <div class="text-danger small">Percentage must be between 0 and 100.</div>
+            }
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION C: PROFESSIONAL INFORMATION -->
+
+    <div class="card mb-4 shadow-sm">
+      <div class="card-header bg-primary text-white">
+        <h5 class="mb-0">C. Professional Information</h5>
+      </div>
+
+      <div class="card-body" formGroupName="professionalInformation">
+
+        <div class="row">
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Job Role *</label>
+            <select class="form-select" formControlName="jobRole">
+              <option value="">Select Job Role</option>
+              @for (role of jobRoles; track role) {
+                <option [value]="role">{{ role }}</option>
+              }
+            </select>
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Experience Type *</label>
+            <select class="form-select" formControlName="experienceType">
+              <option value="Fresher">Fresher</option>
+              <option value="Experienced">Experienced</option>
+            </select>
+          </div>
+
+          @if (professionalInformation.get('experienceType')?.value === 'Experienced') {
+
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Previous Company *</label>
+              <input type="text" class="form-control"
+                formControlName="previousCompany">
+              @if (professionalInformation.get('previousCompany')?.touched && professionalInformation.get('previousCompany')?.invalid) {
+                <div class="invalid-feedback d-block">Previous company is required.</div>
+              }
+            </div>
+
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Years of Experience *</label>
+              <input type="number" class="form-control"
+                min="0.1" step="0.1"
+                formControlName="yearsOfExperience">
+              @if (professionalInformation.get('yearsOfExperience')?.touched && professionalInformation.get('yearsOfExperience')?.invalid) {
+                <div class="invalid-feedback d-block">
+                  Experience must be greater than zero.
+                </div>
+              }
+            </div>
+
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Notice Period *</label>
+              <select class="form-select" formControlName="noticePeriod">
+                <option value="">Select Notice Period</option>
+                <option value="Immediate">Immediate</option>
+                <option value="15 Days">15 Days</option>
+                <option value="30 Days">30 Days</option>
+                <option value="60 Days">60 Days</option>
+                <option value="90 Days">90 Days</option>
+              </select>
+              @if (professionalInformation.get('noticePeriod')?.touched && professionalInformation.get('noticePeriod')?.invalid) {
+                <div class="text-danger small">Notice period is required.</div>
+              }
+            </div>
+
+          }
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Expected Salary (₹) *</label>
+            <input type="number" class="form-control"
+              formControlName="expectedSalary">
+            @if (professionalInformation.get('expectedSalary')?.touched && professionalInformation.get('expectedSalary')?.invalid) {
+              <div class="text-danger small">
+                Minimum expected salary is ₹15,000.
+              </div>
+            }
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Preferred Location *</label>
+            <input type="text" class="form-control"
+              formControlName="preferredLocation">
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- TECHNICAL SKILLS -->
+
+    <div class="card mb-4 shadow-sm">
+      <div class="card-header bg-primary text-white">
+        <h5 class="mb-0">D. Technical Skills</h5>
+      </div>
+
+      <div class="card-body" formArrayName="skills">
+
+        @for (skill of skills.controls; track skill; let i = $index) {
+
+          <div class="row align-items-end mb-3" [formGroupName]="i">
+
+            <div class="col-md-5">
+              <label class="form-label">Skill Name *</label>
+              <input type="text" class="form-control"
+                formControlName="skillName"
+                placeholder="Example: Angular">
+
+              @if (skill.get('skillName')?.touched && skill.get('skillName')?.invalid) {
+                <div class="text-danger small">Skill name is required.</div>
+              }
+            </div>
+
+            <div class="col-md-4">
+              <label class="form-label">Proficiency Level *</label>
+              <select class="form-select" formControlName="proficiencyLevel">
+                <option value="">Select Level</option>
+                @for (level of proficiencyLevels; track level) {
+                  <option [value]="level">{{ level }}</option>
+                }
+              </select>
+
+              @if (skill.get('proficiencyLevel')?.touched && skill.get('proficiencyLevel')?.invalid) {
+                <div class="text-danger small">Select proficiency level.</div>
+              }
+            </div>
+
+            <div class="col-md-3 mt-2">
+              <button type="button" class="btn btn-danger"
+                (click)="removeSkill(i)"
+                [disabled]="skills.length === 1">
+                Remove
+              </button>
+            </div>
+
+          </div>
+
+        }
+
+        @if (skills.hasError('duplicateSkills')) {
+          <div class="alert alert-danger">
+            Duplicate skill names are not allowed.
+          </div>
+        }
+
+        <button type="button" class="btn btn-outline-primary"
+          (click)="addSkill()"
+          [disabled]="skills.length >= 10">
+          + Add Skill
+        </button>
+
+        <small class="text-muted ms-2">
+          Maximum 10 skills allowed.
+        </small>
+
+      </div>
+    </div>
+
+    <!-- PROJECT DETAILS -->
+
+    <div class="card mb-4 shadow-sm">
+      <div class="card-header bg-primary text-white">
+        <h5 class="mb-0">E. Project Details</h5>
+      </div>
+
+      <div class="card-body" formArrayName="projects">
+
+        @for (project of projects.controls; track project; let i = $index) {
+
+          <div class="border rounded p-3 mb-3" [formGroupName]="i">
+
+            <h6 class="text-primary">Project {{ i + 1 }}</h6>
+
+            <div class="mb-3">
+              <label class="form-label">Project Title *</label>
+              <input type="text" class="form-control"
+                formControlName="projectTitle">
+              @if (project.get('projectTitle')?.touched && project.get('projectTitle')?.invalid) {
+                <div class="text-danger small">Project title is required.</div>
+              }
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Technologies Used *</label>
+              <input type="text" class="form-control"
+                formControlName="technologiesUsed">
+              @if (project.get('technologiesUsed')?.touched && project.get('technologiesUsed')?.invalid) {
+                <div class="text-danger small">Technologies are required.</div>
+              }
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Project Description *</label>
+              <textarea class="form-control" rows="3"
+                formControlName="projectDescription"></textarea>
+              @if (project.get('projectDescription')?.touched && project.get('projectDescription')?.invalid) {
+                <div class="text-danger small">
+                  Description must contain at least 20 characters.
+                </div>
+              }
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">GitHub Repository URL</label>
+              <input type="url" class="form-control"
+                formControlName="githubUrl"
+                placeholder="https://github.com/username/project">
+              @if (project.get('githubUrl')?.touched && project.get('githubUrl')?.invalid) {
+                <div class="text-danger small">Enter a valid URL.</div>
+              }
+            </div>
+
+            <button type="button" class="btn btn-danger btn-sm"
+              (click)="removeProject(i)">
+              Remove Project
+            </button>
+
+          </div>
+
+        }
+
+        <button type="button" class="btn btn-outline-primary"
+          (click)="addProject()">
+          + Add Project
+        </button>
+
+      </div>
+    </div>
+
+    <!-- SECTION F: ACCOUNT INFORMATION -->
+
+    <div class="card mb-4 shadow-sm">
+      <div class="card-header bg-primary text-white">
+        <h5 class="mb-0">F. Account Information</h5>
+      </div>
+
+      <div class="card-body" formGroupName="accountInformation">
+
+        <div class="mb-3">
+          <label class="form-label">Username *</label>
+          <input type="text" class="form-control"
+            formControlName="username">
+
+          @if (accountInformation.get('username')?.touched) {
+            @if (accountInformation.get('username')?.hasError('required')) {
+              <div class="text-danger small">Username is required.</div>
+            } @else if (accountInformation.get('username')?.hasError('minlength')) {
+              <div class="text-danger small">Minimum 5 characters required.</div>
+            } @else if (accountInformation.get('username')?.hasError('invalidUsername')) {
+              <div class="text-danger small">
+                Username must start with a letter and contain only letters, numbers and underscores.
+              </div>
+            }
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Password *</label>
+          <input type="password" class="form-control"
+            formControlName="password">
+
+          @if (accountInformation.get('password')?.touched) {
+            @if (accountInformation.get('password')?.hasError('required')) {
+              <div class="text-danger small">Password is required.</div>
+            } @else {
+              @if (accountInformation.get('password')?.errors?.['passwordStrength']; as errors) {
+                <div class="text-danger small">
+                  @if (errors.minLength) { <div>Minimum 6 characters required.</div> }
+                  @if (errors.uppercase) { <div>At least one uppercase letter required.</div> }
+                  @if (errors.lowercase) { <div>At least one lowercase letter required.</div> }
+                  @if (errors.number) { <div>At least one number required.</div> }
+                  @if (errors.specialCharacter) { <div>At least one special character required.</div> }
+                  @if (errors.whitespace) { <div>Spaces are not allowed.</div> }
+                </div>
+              }
+            }
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Confirm Password *</label>
+          <input type="password" class="form-control"
+            formControlName="confirmPassword">
+
+          @if (accountInformation.get('confirmPassword')?.touched) {
+            @if (accountInformation.get('confirmPassword')?.hasError('required')) {
+              <div class="text-danger small">Confirm password is required.</div>
+            } @else if (accountInformation.hasError('passwordMismatch')) {
+              <div class="text-danger small">
+                Password and Confirm Password do not match.
+              </div>
+            }
+          }
+        </div>
+
+        <div class="form-check mb-3">
+          <input type="checkbox" class="form-check-input"
+            id="termsAccepted" formControlName="termsAccepted">
+          <label class="form-check-label" for="termsAccepted">
+            I accept the Terms and Conditions *
+          </label>
+
+          @if (accountInformation.get('termsAccepted')?.touched && accountInformation.get('termsAccepted')?.invalid) {
+            <div class="text-danger small">
+              Please accept the Terms and Conditions.
+            </div>
+          }
+        </div>
+
+      </div>
+    </div>
+
+    <!-- FORM BUTTONS -->
+
+    <div class="text-center mb-5">
+
+      <button type="submit" class="btn btn-success btn-lg me-2"
+        [disabled]="applicationForm.invalid">
+        Submit Application
+      </button>
+
+      <button type="button" class="btn btn-secondary btn-lg me-2"
+        (click)="resetForm()">
+        Reset Form
+      </button>
+
+      <button type="button" class="btn btn-outline-primary"
+        (click)="populateSampleApplication()">
+        Fill Sample Data
+      </button>
+
+    </div>
+
+  </form>
+
+</div>
